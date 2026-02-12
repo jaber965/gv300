@@ -1,0 +1,21 @@
+---
+title: "About this site"
+description: |
+  Some additional details about the website
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+## About me
+
+Name: Jabber Salem AlSabah  
+Home country: Kuwait  
+Degree: Politics (third year)  
+University: Essex University  
+Favorite sport: Badminton  
+
+## What this website is for
+
+This website is for my GV300 coursework. It includes a short showcase of my data work and one clear visualisation.

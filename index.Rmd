@@ -1,0 +1,20 @@
+---
+title: "Jaber Salem Alsabah"
+description: |
+  Welcome to the website. I hope you enjoy it!
+site: distill::distill_website
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+
+# Learn more about creating websites with Distill at:
+# https://rstudio.github.io/distill/website.html
+
+```
+
+Hi, I’m Jabber Salem AlSabah. I’m a third year Politics student at Essex University, from Kuwait. I like badminton.
+
+This site shows my work for GV300.
+
+Go to my showcase page: [Showcase](showcase.html)

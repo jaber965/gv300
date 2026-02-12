@@ -1,0 +1,29 @@
+{
+  "articles": [
+    {
+      "path": "about.html",
+      "title": "About this site",
+      "description": "Some additional details about the website",
+      "author": [],
+      "contents": "\r\nAbout me\r\nName: Jabber Salem AlSabah\r\nHome country: Kuwait\r\nDegree: Politics (third year)\r\nUniversity: Essex University\r\nFavorite sport: Badminton\r\nWhat this website is for\r\nThis website is for my GV300 coursework. It includes a short showcase of my data work and one clear visualisation.\r\n\r\n\r\n\r\n",
+      "last_modified": "2026-02-02T23:32:30+05:00"
+    },
+    {
+      "path": "index.html",
+      "title": "Jaber Salem Alsabah",
+      "description": "Welcome to the website. I hope you enjoy it!\n",
+      "author": [],
+      "contents": "\r\nHi, I’m Jabber Salem AlSabah. I’m a third year Politics student at Essex University, from Kuwait. I like badminton.\r\nThis site shows my work for GV300.\r\nGo to my showcase page: Showcase\r\n\r\n\r\n\r\n",
+      "last_modified": "2026-02-02T23:32:31+05:00"
+    },
+    {
+      "path": "showcase.html",
+      "title": "Showcase",
+      "description": "UK electoral participation analysis",
+      "author": [],
+      "contents": "\r\n\r\n\r\n\r\nCode\r\n\r\n\r\n# uk <- read_csv(\"uk_election_data.csv\")\r\nuk_csv <- \"https://electionresults.parliament.uk/general-elections/6/candidacies.csv\"\r\nuk_raw <- readr::read_csv(uk_csv, show_col_types = FALSE)\r\nnames(uk_raw) <- names(uk_raw) %>% tolower() %>% str_replace_all(\"\\\\s+\", \"_\")\r\n\r\n\r\n\r\n\r\n# Clean the data\r\nuk1 <- uk_raw %>%\r\n  filter(!`election_is_by-election`)\r\n\r\nuk2 <- uk1 %>%\r\n  select(\r\n    constituency = constituency_name,\r\n    country      = country_name,\r\n    valid_votes  = candidate_vote_count,\r\n    electorate   = electorate\r\n  )\r\n\r\nuk3 <- uk2 %>%\r\n  group_by(country, constituency) %>%\r\n  summarise(\r\n    valid_votes = sum(valid_votes, na.rm = TRUE),\r\n    electorate  = max(electorate, na.rm = TRUE),\r\n    .groups = \"drop\"\r\n  )\r\n\r\nuk <- uk3 %>%\r\n  mutate(turnout_registered = 100 * valid_votes / electorate) %>%\r\n  filter(is.finite(turnout_registered), electorate > 0)\r\n\r\n# Quick check of the data\r\nglimpse(uk)\r\n\r\nRows: 650\r\nColumns: 5\r\n$ country            <chr> \"England\", \"England\", \"England\", \"England…\r\n$ constituency       <chr> \"Aldershot\", \"Aldridge-Brownhills\", \"Altr…\r\n$ valid_votes        <dbl> 48544, 40912, 51452, 42531, 54740, 39882,…\r\n$ electorate         <dbl> 78553, 70268, 74025, 71546, 77969, 68929,…\r\n$ turnout_registered <dbl> 61.79777, 58.22280, 69.50625, 59.44567, 7…\r\n\r\n\r\n\r\nsmallest <- uk %>% \r\n  arrange(valid_votes) %>% \r\n  slice_head(n = 5) %>%\r\n  select(constituency, country, valid_votes, turnout_registered)\r\nsmallest\r\n\r\n# A tibble: 5 × 4\r\n  constituency              country  valid_votes turnout_registered\r\n  <chr>                     <chr>          <dbl>              <dbl>\r\n1 Na h-Eileanan an Iar      Scotland       13528               63.4\r\n2 Orkney and Shetland       Scotland       20688               60.4\r\n3 Manchester Rusholme       England        29033               40.0\r\n4 Kingston upon Hull East   England        29816               42.2\r\n5 Blaenau Gwent and Rhymney Wales          29922               42.7\r\n\r\n\r\n\r\nlargest <- uk %>% \r\n  arrange(desc(valid_votes)) %>%\r\n  slice_head(n = 5) %>%\r\n  select(constituency, country, valid_votes, turnout_registered)\r\n\r\nlargest\r\n\r\n# A tibble: 5 × 4\r\n  constituency         country valid_votes turnout_registered\r\n  <chr>                <chr>         <dbl>              <dbl>\r\n1 Rushcliffe           England       57744               72.9\r\n2 Winchester           England       57076               72.9\r\n3 North East Hampshire England       55560               72.2\r\n4 Horsham              England       55499               70.1\r\n5 Stroud               England       55221               70.9\r\n\r\n\r\n\r\nbiggest_value <- max(uk$valid_votes) #Add in function name\r\nsmallest_value <- min(uk$valid_votes)  #Add in function name\r\nratio <- biggest_value / smallest_value\r\nratio\r\n\r\n[1] 4.26848\r\n\r\nVisualisation A: Histogram by Country\r\n\r\n\r\noverall_mean <- mean(uk$valid_votes)\r\n\r\nggplot(uk, aes(x = valid_votes)) +\r\n  geom_histogram(bins = 30, fill = \"steelblue\", alpha = 0.7) +\r\n  geom_vline(xintercept = overall_mean, \r\n             color = \"red\", linetype = \"dashed\", linewidth = 1) +\r\n  facet_wrap(~ country, ncol = 2) +\r\n  labs(\r\n    title = \"Distribution of Constituency Sizes by Country\",\r\n    subtitle = \"Red line shows overall UK mean\",\r\n    x = \"Number of Valid Votes\",\r\n    y = \"Count of Constituencies\"\r\n  ) +\r\n  theme_minimal() +\r\n  theme(\r\n    plot.title = element_text(face = \"bold\", size = 14),\r\n    strip.text = element_text(face = \"bold\")\r\n  )\r\n\r\n\r\n\r\n\r\n\r\n\r\n",
+      "last_modified": "2026-02-02T23:33:35+05:00"
+    }
+  ],
+  "collections": []
+}
